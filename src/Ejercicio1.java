@@ -7,6 +7,7 @@ import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 
 public class Ejercicio1 {
@@ -22,7 +23,6 @@ public class Ejercicio1 {
             WebElement contra = wt.until(ExpectedConditions.visibilityOfElementLocated(By.name("my-password")));
             WebElement mensaje = wt.until(ExpectedConditions.visibilityOfElementLocated(By.name("my-textarea")));
             WebElement listad = wt.until(ExpectedConditions.visibilityOfElementLocated(By.name("my-select")));
-            WebElement casillas = wt.until(ExpectedConditions.visibilityOfElementLocated(By.id("my-check-1")));
             WebElement btn = wt.until(ExpectedConditions.elementToBeClickable(By.cssSelector("button[type='submit']")));
 
             text.sendKeys("Santiago");
@@ -34,11 +34,32 @@ public class Ejercicio1 {
             String opcion = select.getFirstSelectedOption().getText();
             System.out.println("El valor seleccionado de la lista es: " + opcion);
 
-            WebElement c1 = casillas.get(0)
+            wt.until(ExpectedConditions.visibilityOfElementLocated(By.name("my-check")));
+            List<WebElement> Casilla = dr.findElements(By.name("my-check"));
+            WebElement C1 = Casilla.get(0);
+            WebElement C2 = Casilla.get(1);
+            if (!C1.isSelected()){
+                C1.click();
+            }
+            if (!C2.isSelected()){
+                C2.click();
+            }
 
+
+            btn.click();
+
+            WebElement mens = wt.until(ExpectedConditions.elementToBeClickable(By.id("message")));
+
+            String r = mens.getText();
+
+            if (r.equals("Received!")){
+                System.out.println("La prueba fue exitosa");
+            }else{
+                System.out.println("La prueba fallo");
+            }
 
         }finally {
-
+            dr.quit();
         }
     }
 }
